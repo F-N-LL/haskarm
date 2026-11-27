@@ -10,6 +10,16 @@ HaskArm uses computer vision to detect and track hand position, controlling a se
 - **ESP32-CAM**: Camera streaming and servo control
 - **Nix**: Reproducible development environment
 
+## At a glance
+
+```mermaid
+flowchart TD
+  CAM["ESP32-CAM<br/>JPEG on /capture"] -->|"HTTP"| VIS["Python + OpenCV<br/>finds the hand by color"]
+  VIS -->|"hand position"| CTL["Haskell control loop"]
+  CTL -->|"GET /servo?angle=0–180"| ESP["ESP32-CAM firmware"]
+  ESP --> SRV["Servo<br/>follows the hand"]
+```
+
 ## Hardware Requirements
 
 - ESP32-CAM (Freenove WROVER recommended)
